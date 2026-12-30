@@ -2,8 +2,21 @@ backend/vendor
 backend/node_modules
 backend/.env
 backend/database/database.sqlite
-backend/storage/app/backups/*.zip
-backend/storage/logs/*.log
+# Local runtime data (backups, covers, sessions, caches, app key, logs) must
+# never be baked into an image. Laravel's `local` disk root is
+# storage/app/private, not storage/app. The Dockerfile and entrypoint.sh
+# create the directories the app needs.
+backend/storage/app/private/*
+backend/storage/app/public/*
+backend/storage/app/backups
+backend/storage/database
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/testing/*
+backend/storage/framework/views/*
+backend/storage/logs/*
+backend/storage/app_key
+!backend/storage/**/.gitignore
 backend/.phpunit.result.cache
 
 frontend/node_modules
