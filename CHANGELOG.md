@@ -7,6 +7,17 @@ Versioning follows the two-component `vMAJOR.MINOR` scheme used by
 
 ## [Unreleased]
 
+## [0.10] - 2026-12-30
+
+### Security
+- Bump `symfony/*` components from 8.1 to 8.2.1–8.2.3, addressing advisories in `http-foundation` (incl. CVE-2026-149603, crafted multipart requests producing uploaded files that point to arbitrary server files), `http-kernel`, `routing`, `mailer`, `mime` and `error-handler`
+- Bump `laravel/framework` from 13.43.0 to 13.50.0 (12 advisories, incl. GHSA-c25c-x5r7-2v5m, resource exhaustion in numeric validation, which this app uses for price fields and search filters)
+- Bump `egulias/email-validator` from 4.0.4 to 4.0.7 (GHSA-gqww-hx7q-rvqm, GHSA-9h5m-6mj8-8r36, GHSA-8fc8-4g95-gg3h: SMTP command injection and quadratic CPU use in address validation)
+- Bump `guzzlehttp/guzzle` from 7.15.3 to 7.19.2 and `guzzlehttp/psr7` from 2.13.0 to 2.13.9 (7 advisories, mostly proxy and host handling) — deliberately staying on Guzzle 7 rather than moving to the new major version 8
+- Bump `masterminds/html5` to 2.15.1, `nesbot/carbon` to 3.17.0, `league/commonmark` to 2.13.0, `vlucas/phpdotenv` to 5.8.1, `nette/utils` to 4.1.7 and the dev-only `laravel/pint` to 1.33.0, addressing further advisories reported by `composer audit`
+- Bump frontend `react-router`/`react-router-dom` from 7.18.2 to 7.18.8 (5 advisories, incl. GHSA-x8j4-g9rr-8j87, a ReDoS in route matching) and `axios` from 1.21.1 to 1.23.0 (GHSA-26pv-57r2-4g6r)
+- Fix `.dockerignore` still naming the pre-Laravel-11 backup path, so locally built images included local backups and other runtime data from `backend/storage/` — the published `ghcr.io` images are built from a clean checkout and were never affected
+
 ## [0.9] - 2026-11-23
 
 ### Security
